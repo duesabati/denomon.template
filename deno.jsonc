@@ -1,0 +1,51 @@
+{
+  "description": "Denomon | A comfortable yet unintrusive Deno-based monorepo toolchain.",
+  // See https://docs.deno.com/runtime/fundamentals/workspaces/#configuring-built-in-deno-tools
+  "compilerOptions": {
+    "types": ["@types/react", "@types/react-dom"],
+    "lib": [
+      "dom",
+      "deno.ns",
+      "dom.iterable",
+      "deno.unstable"
+    ],
+    "jsx": "react-jsx",
+    "jsxImportSource": "react",
+    "jsxImportSourceTypes": "@types/react"
+  },
+  "imports": {
+    "react": "npm:react@19.0.0",
+    "react-dom": "npm:react-dom@19.0.0",
+    "@types/react": "npm:@types/react@19.0.0",
+    "@types/react-dom": "npm:@types/react-dom@19.0.0"
+  },
+  "workspace": [
+    "source/apps/**",
+    "source/integrations/**",
+    "source/core/**",
+    "source/libs/**",
+
+    ".denomon/**"
+  ],
+  "lock": false,
+  "tasks": {
+    "compile-cli": "deno compile --no-lock --allow-all --config=.denomon/cli/deno.json --output=.denomon/bin/denomon .denomon/cli/main.ts"
+  },
+  "fmt": {
+    "semiColons": false,
+    "singleQuote": true,
+    "indentWidth": 2,
+    "lineWidth": 80
+  },
+  "lint": {
+    "rules": {
+      "exclude": [
+        "no-explicit-any",
+        "ban-types"
+      ]
+    }
+  },
+  "unstable": [
+    "fmt-component"
+  ]
+}
